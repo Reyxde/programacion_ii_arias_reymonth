@@ -20,3 +20,10 @@ class Equipo(models.Model):
         ('prestado', 'Prestado'),
         ('mantenimiento', 'En mantenimiento'),
     ], string='Estado', default='disponible')
+ 
+    prestamo_ids = fields.One2many(
+    comodel_name='equipo.prestamos.prestamo',
+    inverse_name='equipo_id',
+    string='Historial de préstamos',
+)
+
