@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ① Vista de lista: cómo se ve la tabla de aerolíneas -->
+    <record id="equipo_prestamos_aerolinea_view_list" model="ir.ui.view">
+        <field name="name">equipo.prestamos.aerolinea.view.list</field>
+        <field name="model">equipo.prestamos.aerolinea</field>
+        <field name="arch" type="xml">
+            <list string="Aerolíneas">
+                <field name="codigo"/>
+                <field name="name"/>
+                <field name="pais"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ② Vista de formulario: cómo se ve la ficha de una aerolínea -->
+    <record id="equipo_prestamos_aerolinea_view_form" model="ir.ui.view">
+        <field name="name">equipo.prestamos.aerolinea.view.form</field>
+        <field name="model">equipo.prestamos.aerolinea</field>
+        <field name="arch" type="xml">
+            <form string="Aerolínea">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Ej. LATAM"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="codigo"/>
+                        </group>
+                        <group>
+                            <field name="pais"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ③ Acción: qué modelo abrir y con qué vistas -->
+    <record id="action_equipo_prestamos_aerolinea" model="ir.actions.act_window">
+        <field name="name">Aerolíneas</field>
+        <field name="res_model">equipo.prestamos.aerolinea</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crea tu primera aerolínea.
+            </p>
+            <p>
+                Una aerolínea es una empresa de transporte aéreo: Ej. Avianca.
+            </p>
+        </field>
+    </record>
+
+    <!-- ④ Submenú -->
+    <menuitem id="menu_equipo_prestamos_aerolinea"
+              name="Aerolíneas"
+              parent="menu_equipo_prestamos_root"
+              action="action_equipo_prestamos_aerolinea"
+              sequence="20"/>
+
+</odoo>

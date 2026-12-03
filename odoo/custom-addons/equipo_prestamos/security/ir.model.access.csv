@@ -1,4 +1,6 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_equipo_prestamos_equipo_user,equipo.prestamos.equipo,model_equipo_prestamos_equipo,base.group_user,1,1,1,1
-access_equipo_marcas_user,equipo.marcas,model_equipo_marcas,base.group_user,1,1,1,1
-access_equipo_aerolineas_user,equipo.aerolineas,model_equipo_aerolineas,base.group_user,1,1,1,1
+access_equipo_prestamos_marca_user,equipo.prestamos.marca,model_equipo_prestamos_marca,base.group_user,1,1,1,1
+access_equipo_prestamos_aerolinea_user,equipo.prestamos.aerolinea,model_equipo_prestamos_aerolinea,base.group_user,1,1,1,1
+access_equipo_prestamos_etiqueta_user,equipo.prestamos.etiqueta,model_equipo_prestamos_etiqueta,base.group_user,1,1,1,1
+access_equipo_prestamos_prestamo_user,equipo.prestamos.prestamo,model_equipo_prestamos_prestamo,base.group_user,1,1,1,1
