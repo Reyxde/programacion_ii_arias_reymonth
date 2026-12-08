@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ① Vista de lista -->
+    <record id="equipo_prestamos_tripulante_view_list" model="ir.ui.view">
+        <field name="name">equipo.prestamos.tripulante.view.list</field>
+        <field name="model">equipo.prestamos.tripulante</field>
+        <field name="arch" type="xml">
+            <list string="Tripulantes">
+                <field name="codigo"/>
+                <field name="name"/>
+                <field name="cargo"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ② Vista de formulario -->
+    <record id="equipo_prestamos_tripulante_view_form" model="ir.ui.view">
+        <field name="name">equipo.prestamos.tripulante.view.form</field>
+        <field name="model">equipo.prestamos.tripulante</field>
+        <field name="arch" type="xml">
+            <form string="Tripulante">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="codigo"/>
+                        </group>
+                        <group>
+                            <field name="cargo"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ③ Acción -->
+    <record id="action_equipo_prestamos_tripulante" model="ir.actions.act_window">
+        <field name="name">Tripulantes</field>
+        <field name="res_model">equipo.prestamos.tripulante</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crea tu primer tripulante.
+            </p>
+            <p>
+                Un tripulante trabaja a bordo: piloto, copiloto o auxiliar.
+            </p>
+        </field>
+    </record>
+
+    <!-- ④ Submenú -->
+    <menuitem id="menu_equipo_prestamos_tripulante"
+              name="Tripulantes"
+              parent="menu_equipo_prestamos_root"
+              action="action_equipo_prestamos_tripulante"
+              sequence="30"/>
+
+</odoo>

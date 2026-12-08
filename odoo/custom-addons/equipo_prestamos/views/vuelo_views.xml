@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ① Vista de lista -->
+    <record id="equipo_prestamos_vuelo_view_list" model="ir.ui.view">
+        <field name="name">equipo.prestamos.vuelo.view.list</field>
+        <field name="model">equipo.prestamos.vuelo</field>
+        <field name="arch" type="xml">
+            <list string="Vuelos">
+                <field name="name"/>
+                <field name="aerolinea_id"/>
+                <field name="origen"/>
+                <field name="destino"/>
+                <field name="fecha_salida"/>
+                <field name="estado"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ② Vista de formulario -->
+    <record id="equipo_prestamos_vuelo_view_form" model="ir.ui.view">
+        <field name="name">equipo.prestamos.vuelo.view.form</field>
+        <field name="model">equipo.prestamos.vuelo</field>
+        <field name="arch" type="xml">
+            <form string="Vuelo">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="aerolinea_id"/>
+                            <field name="origen"/>
+                            <field name="destino"/>
+                        </group>
+                        <group>
+                            <field name="fecha_salida"/>
+                            <field name="estado"/>
+                            <field name="tripulante_ids"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ③ Acción -->
+    <record id="action_equipo_prestamos_vuelo" model="ir.actions.act_window">
+        <field name="name">Vuelos</field>
+        <field name="res_model">equipo.prestamos.vuelo</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crea tu primer vuelo.
+            </p>
+            <p>
+                Un vuelo pertenece a una aerolínea y tiene varios tripulantes.
+            </p>
+        </field>
+    </record>
+
+    <!-- ④ Submenú -->
+    <menuitem id="menu_equipo_prestamos_vuelo"
+              name="Vuelos"
+              parent="menu_equipo_prestamos_root"
+              action="action_equipo_prestamos_vuelo"
+              sequence="30"/>
+
+</odoo>
