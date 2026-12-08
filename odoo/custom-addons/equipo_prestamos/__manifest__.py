@@ -29,6 +29,8 @@ Long description of module's purpose
         'views/aerolinea_views.xml',
         'views/etiqueta_views.xml',
         'views/prestamo_views.xml',
+        'views/vuelo_views.xml',
+        'views/tripulante_views.xml',
     ],
     # only loaded in demonstration mode
     'demo': [

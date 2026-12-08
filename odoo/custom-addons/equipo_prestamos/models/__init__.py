@@ -4,3 +4,5 @@ from . import marca
 from . import aerolinea
 from . import prestamo
 from . import etiqueta
+from . import vuelo
+from . import tripulante
