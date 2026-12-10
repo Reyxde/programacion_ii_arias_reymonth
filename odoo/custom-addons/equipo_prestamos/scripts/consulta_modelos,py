@@ -74,7 +74,7 @@ Equipo.search([], order ='name desc', limit=2, offset=0)
 for equipo in equipos:
     print('Equipo nombre', equipo.name)
     print('Equipo codigo', equipo.codigo)
- 
+''' 
 Equipo nombre SILLA EJECUTIVA
 Equipo codigo SILLA01
 Equipo nombre Nueva laptop
@@ -83,16 +83,16 @@ Equipo nombre Monitor HD 4K
 Equipo codigo MON03
 Equipo nombre MONITOR LG 32 PULGADAS
 Equipo codigo LG01
-
+'''
 
 for equipo in Equipo.search([], order ='name desc', limit=4, offset=0):
     print('Equipo nombre', equipo.name)
-
+'''
 Equipo nombre SILLA EJECUTIVA
 Equipo nombre Nueva laptop
 Equipo nombre Monitor HD 4K
 Equipo nombre MONITOR LG 32 PULGADAS
-
+'''
 #Consulta útil
 #Conteo
 Equipo.search_count([])
@@ -117,3 +117,57 @@ def dominio_equipos(categoria=None,solo_disponibles=False):
     if solo_disponibles:
         filtro.append(('estado','=','disponible'))
     return env['equipo.prestamos.equipo'].search(filtro)
+
+#Crear registro
+Etiqueta=env['equipo.prestamos.etiqueta']
+Etiqueta.create([{'name':'Equipo de oficina','codigo':'eq011','descripcion':'descripcion equipos de oficina'},{'name':'Mesas de oficina','codigo':'mesas','descripcion':'meas para la UTE'}])
+
+env.cr.commit()
+
+#Update
+etiqueta= Etiqueta.browse(5)
+etiqueta
+equipo.prestamos.etiqueta(5,)
+etiqueta.write({'name':'mesas de oficina updated'})
+
+etiqueta.name
+
+
+# Actualización por grupo
+Equipo.search([('categoria', '=', 'otro')]).write({'estado': 'mantenimiento'})
+env.cr.commit()
+
+Equipo.create({
+        'name':'Monitor SAMSUNG 55 PULGADAS',
+        'codigo':'mon011',
+        'categoria':'otro',
+        'prestamo_ids':[
+            command.create({'solicitante_id':1,'fecha_prestamo':'2026-12-01'}),
+            command.create({'solicitante_id':2,'fecha_prestamo':'2026-12-12'})
+                                ]})
+Equipo.create({
+    'name': 'Monitor SAMSUNG 55 PULGADAS',
+    'codigo': 'mon011',
+    'categoria': 'otro',
+    'prestamo_ids': [
+        (0, 0, {'solicitante_id': 1, 'fecha_prestamo': '2026-12-01'}),
+        (0, 0, {'solicitante_id': 2, 'fecha_prestamo': '2026-12-12'}),
+    ],
+})
+env.cr.commit()
+
+#Eliminar 
+etiqueta_para_eliminar=Etiqueta.browse(8)
+etiqueta_para_eliminar.unlink()
+
+#Busqueda
+Etiqueta.browse(8).exists()
+Equipo.search_read([('estado','=','disponible')],['name','codigo']) 
+
+#Agregaciones 
+
+env['equipo.prestamos.prestamo']._read_group(
+        domain=[],
+        groupby=['estado'],
+        aggregates=['id:count']
+    )
