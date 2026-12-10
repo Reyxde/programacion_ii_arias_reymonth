@@ -1,0 +1,106 @@
+#Instancia de modelo
+Vuelo = env['equipo.prestamos.vuelo']
+Aerolinea = env['equipo.prestamos.aerolinea']
+Tripulante = env['equipo.prestamos.tripulante']
+
+#Recuperar datos de la base de datos
+vuelos = Vuelo.search([])
+aerolineas = Aerolinea.search([])
+tripulantes = Tripulante.search([])
+
+# Imprimir ids
+vuelos
+vuelos.ids
+
+# Ver vista de un campo especifico
+vuelos.mapped('name')
+aerolineas.mapped('name')
+tripulantes.mapped('cargo')
+
+# Tamaño de un arreglo
+len(vuelos)
+len(aerolineas)
+len(tripulantes)
+
+#Filtrar datos de la base de datos
+vuelos.filtered(lambda v: v.estado == 'programado')
+vuelos.filtered(lambda v: v.destino == 'Quito')
+tripulantes.filtered(lambda t: t.cargo == 'piloto')
+
+#Ordenar datos
+vuelos.sorted('fecha_salida', reverse=True)
+
+#Conjuntos
+a = Vuelo.browse([1, 2, 3])
+b = Vuelo.browse([2, 3, 4])
+a | b      
+a & b      
+a - b      
+
+# Recorrer un recordset
+for vuelo in Vuelo.search([]):
+    print('Vuelo: ' + vuelo.name)
+    print('Ruta: ' + vuelo.origen + ' - ' + vuelo.destino)
+    if vuelo.aerolinea_id:
+        print('Aerolínea: ' + vuelo.aerolinea_id.name)
+
+
+#Ver el usuario conectado
+env.user.name
+
+# Consultar grupos de usuario
+env.ref('base.group_user')
+
+#Consulta de contexto
+env.context
+# {'lang': 'en_US', 'tz': 'Europe/Brussels', 'uid': 1}
+
+# sudo: privilegios elevados
+env['equipo.prestamos.vuelo'].sudo().search_count([])
+
+
+# Consultas con dominios
+Vuelo.search([('estado', '=', 'programado')])                      
+Vuelo.search([('estado', '=', 'programado'), ('destino', '=', 'Chile')])  
+
+# Paginación y orden
+Vuelo.search([], order='fecha_salida desc', limit=2, offset=0)
+Vuelo.search([], order='name asc', limit=2, offset=2)             # página 2
+
+# Consulta
+for vuelo in Vuelo.search([], order='fecha_salida desc', limit=4, offset=0):
+    print('Vuelo nombre', vuelo.name)
+    print('Origen', vuelo.origen)
+    print('Destino', vuelo.destino)
+    print('Estado', vuelo.estado)
+
+# Conteo
+Vuelo.search_count([])
+Aerolinea.search_count([])
+Tripulante.search_count([])
+
+# Dominios de rango
+Vuelo.search([('estado', '=', 'programado')])
+Vuelo.search([('estado', '!=', 'cancelado')])
+Vuelo.search([('estado', 'in', ['programado', 'en_vuelo'])])
+Vuelo.search([('estado', 'not in', ['aterrizado', 'cancelado'])])
+Vuelo.search_count([('destino', 'like', 'Bog')])        
+Vuelo.search_count([('destino', 'ilike', 'bog')])       
+Vuelo.search_count([('destino', 'not like', 'Bog')])
+Vuelo.search_count([('id', '>=', 3)])
+Vuelo.search(['|', ('estado', '=', 'programado'), ('estado', '=', 'en_vuelo')])
+Vuelo.search([('destino', '=', 'Bogota'),
+            '|', ('estado', '=', 'programado'), ('estado', '=', 'en_vuelo')])
+
+def dominio_vuelos(destino=None, estado=None, aerolinea=None):
+    filtro = []
+    if destino:
+        filtro.append(('destino', 'ilike', destino))
+    if estado:
+        filtro.append(('estado', '=', estado))
+    if aerolinea:
+        filtro.append(('aerolinea_id.name', 'ilike', aerolinea))
+    return env['equipo.prestamos.vuelo'].search(filtro)
+
+dominio_vuelos(destino='Chile', estado='programado')
+dominio_vuelos(aerolinea='AVIANCA')
