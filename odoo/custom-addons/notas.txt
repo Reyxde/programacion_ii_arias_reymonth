@@ -3,3 +3,8 @@ python odoo/odoo-bin --config=odoo-dev.conf -u equipoprestamos -d odoo19_dev --s
 
 SHELL
 python odoo/odoo-bin shell --config=odoo-dev.conf -d odoo19_dev         
+
+python odoo/odoo-bin shell --config=odoo-dev.conf -d odoo19_dev < /home/Rey/Documents/programacion_ii_arias_reymonth/odoo/custom-addons/equipo_prestamos/scripts/1_contar_equipos.py
+
+exec(open('/home/Rey/Documents/programacion_ii_arias_reymonth/odoo/custom-addons/equipo_prestamos/scripts/2_listar_equipos.py').read())
+exec(open(ruta).read())
