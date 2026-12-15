@@ -43,5 +43,9 @@ class Prestamo(models.Model):
     relation='equipo_prestamos_equipo_etiqueta_rel',
         column1='equipo_id',
         column2='etiqueta_id',
-        string='Etiquetas',
-)
+        string='Etiquetas',)
+    
+    dias_atraso = fields.Integer(
+        string='Días de atraso',
+        default=0,
+    )
